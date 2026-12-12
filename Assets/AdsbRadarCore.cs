@@ -33,7 +33,31 @@ public class AdsbRadarCore : MonoBehaviour
     private bool _hasHomeLocation = false;
 
     // hexをキーにした生成済み機体の管理辞書
-    private readonly Dictionary<string, GameObject> _spawnedAircraft = new Dictionary<string, GameObject>();
+    private readonly Dictionary<string, AircraftVisualState> _aircraftStates = new Dictionary<string, AircraftVisualState>();
+
+    private void Update()
+    {
+        float dt = Time.deltaTime;
+        foreach (var state in _aircraftStates.Values)
+        {
+            if (state.obj == null) continue;
+
+            // 1. 速度(speed)と針路(track)に基づいて毎フレーム前進させる（デッドレコニング）
+            state.obj.transform.localPosition += state.velocityUnityPerSec * dt;
+
+            // 2. API更新時に生じた位置のズレを、約0.5秒かけて滑らかに吸収する（ワープ防止）
+            if (state.targetOffset.sqrMagnitude > 0.0000001f)
+            {
+                Vector3 step = Vector3.Lerp(Vector3.zero, state.targetOffset, dt * 5f);
+                state.obj.transform.localPosition += step;
+                state.targetOffset -= step;
+            }
+
+            // 3. 機首の向き（track）も滑らかに回転させる
+            state.currentTrack = Mathf.LerpAngle(state.currentTrack, state.targetTrack, dt * 5f);
+            state.obj.transform.localRotation = Quaternion.Euler(0f, state.currentTrack, 0f);
+        }
+    }
 
     private void Start()
     {
@@ -113,33 +137,57 @@ public class AdsbRadarCore : MonoBehaviour
         }
     }
 
-    private void UpdateAircraftVisuals(AircraftData[] aircraftList)
+       private void UpdateAircraftVisuals(AircraftData[] aircraftList)
     {
         foreach (var data in aircraftList)
         {
             if (string.IsNullOrEmpty(data.hex)) continue;
-            // 緯度経度がまだ取れていない（0のままの）機体はスキップ
             if (Math.Abs(data.lat) < 0.001 && Math.Abs(data.lon) < 0.001) continue;
 
-            // 機体オブジェクトの取得または新規生成
-            if (!_spawnedAircraft.TryGetValue(data.hex, out GameObject obj))
+            Vector3 apiPos = ConvertGeoToDomePosition(data.lat, data.lon, data.altitude);
+
+            // 新規の機体なら生成して登録
+            if (!_aircraftStates.TryGetValue(data.hex, out AircraftVisualState state))
             {
-                obj = CreateAircraftObject(data.hex);
-                _spawnedAircraft[data.hex] = obj;
+                GameObject obj = CreateAircraftObject(data.hex);
+                obj.transform.localPosition = apiPos;
+                obj.transform.localRotation = Quaternion.Euler(0f, data.track, 0f);
+
+                state = new AircraftVisualState
+                {
+                    obj = obj,
+                    currentTrack = data.track,
+                    targetTrack = data.track
+                };
+                _aircraftStates[data.hex] = state;
+            }
+            else
+            {
+                // 既存の機体なら「現在の推測位置」と「新しいAPI位置」の差分を補正オフセットにセット
+                state.targetOffset = apiPos - state.obj.transform.localPosition;
+                state.targetTrack = data.track;
             }
 
-            // 1. 3D半球ドーム内のローカル座標へ変換
-            Vector3 localPos = ConvertGeoToDomePosition(data.lat, data.lon, data.altitude);
-            obj.transform.localPosition = localPos;
+            // 速度(knots)と方位(track)と上昇率(vert_rate)からUnity空間での1秒あたりの移動ベクトルを計算
+            // 1 knot = 0.000514444 km/s
+            double speedKmPerSec = data.speed * 0.000514444;
+            double trackRad = data.track * Math.PI / 180.0;
 
-            // 2. 進行方向（track）の反映（北=0度、時計回り）
-            obj.transform.localRotation = Quaternion.Euler(0f, data.track, 0f);
+            // 北(Z+)を0度、東(X+)を90度とする時計回り方位
+            float vx = (float)(speedKmPerSec * Math.Sin(trackRad) / maxRangeKm) * domeRadiusUnity;
+            float vz = (float)(speedKmPerSec * Math.Cos(trackRad) / maxRangeKm) * domeRadiusUnity;
 
-            // 3. 鮮度（seen_pos）による色変化（緑 → 黄 → 赤）
+            // 上昇/降下率 (feet/min -> feet/sec)
+            float vy = ((data.vert_rate / 60f) / maxAltitudeFeet) * domeRadiusUnity;
+
+            state.velocityUnityPerSec = new Vector3(vx, vy, vz);
+
+            // 鮮度（seen_pos）による色変化（緑 → 黄 → 赤）
             Color freshnessColor = EvaluateFreshnessColor(data.seen_pos);
-            ApplyColor(obj, freshnessColor);
+            ApplyColor(state.obj, freshnessColor);
         }
     }
+
 
     /// <summary>
     /// 緯度・経度・高度を半球ドーム内のローカル座標(x, y, z)に変換する
@@ -287,6 +335,15 @@ public class AdsbRadarCore : MonoBehaviour
         public float seen;
         public float seen_pos;
     }
+    // 機体1機ごとの滑らか移動・補間用ステート
+    private class AircraftVisualState
+    {
+        public GameObject obj;
+        public Vector3 velocityUnityPerSec; // 1秒あたりのUnity空間での移動ベクトル
+        public Vector3 targetOffset;        // API更新時のズレ補正用オフセット
+        public float currentTrack;          // 現在の向き
+        public float targetTrack;           // 目標の向き
+    }
 
 
 
@@ -300,6 +357,7 @@ public class AdsbRadarCore : MonoBehaviour
         CreateLandmark("Mt.Akagi",36.541693, 139.1772, 5492f, Color.brown);
         CreateLandmark("Mt.Haruna",36.475605, 138.894854, 4629f, Color.brown);
         CreateLandmark("Mt.Fuji",35.361324, 138.727449, 12388f, Color.brown);
+        CreateLandmark("Mt.Tsukuba",36.22627, 140.107234, 2877f, Color.brown);
         CreateLandmark("HND",35.548730, 139.777929, 1f, Color.blue);
         CreateLandmark("NRT",35.770987, 140.384476, 1f, Color.blue);
         CreateLandmark("OKO",35.7433061, 139.339746, 463f, Color.blue);
