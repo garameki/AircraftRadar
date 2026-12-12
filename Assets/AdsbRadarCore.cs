@@ -56,6 +56,16 @@ public class AdsbRadarCore : MonoBehaviour
             // 3. 機首の向き（track）も滑らかに回転させる
             state.currentTrack = Mathf.LerpAngle(state.currentTrack, state.targetTrack, dt * 5f);
             state.obj.transform.localRotation = Quaternion.Euler(0f, state.currentTrack, 0f);
+
+            // 4. 真下の地面（地球の曲率を考慮した高さ）に三角形の影を追従させる
+            if (state.shadowObj != null)
+            {
+                Vector3 p = state.obj.transform.localPosition;
+                float groundY = GetCurvedGroundLocalY(p.x, p.z);
+                // 地面メッシュと重なってチラつかないよう +0.002f だけ浮かせる
+                state.shadowObj.transform.localPosition = new Vector3(p.x, groundY + 0.002f, p.z);
+                state.shadowObj.transform.localRotation = Quaternion.Euler(0f, state.currentTrack, 0f);
+            }
         }
     }
 
@@ -153,9 +163,17 @@ public class AdsbRadarCore : MonoBehaviour
                 obj.transform.localPosition = apiPos;
                 obj.transform.localRotation = Quaternion.Euler(0f, data.track, 0f);
 
+                //地面の三角形の影を生成
+                GameObject shadow = CreateTriangleShadowObject(data.hex);
+                float groundY = GetCurvedGroundLocalY(apiPos.x, apiPos.z);
+                shadow.transform.localPosition = new Vector3(apiPos.x, groundY + 0.002f, apiPos.z);
+                shadow.transform.localRotation = Quaternion.Euler(0f, data.track, 0f);
+
+
                 state = new AircraftVisualState
                 {
                     obj = obj,
+                    shadowObj = shadow, 
                     currentTrack = data.track,
                     targetTrack = data.track
                 };
@@ -185,6 +203,7 @@ public class AdsbRadarCore : MonoBehaviour
             // 鮮度（seen_pos）による色変化（緑 → 黄 → 赤）
             Color freshnessColor = EvaluateFreshnessColor(data.seen_pos);
             ApplyColor(state.obj, freshnessColor);
+            if (state.shadowObj != null) ApplyColor(state.shadowObj, freshnessColor * 0.65f);
         }
     }
 
@@ -339,6 +358,7 @@ public class AdsbRadarCore : MonoBehaviour
     private class AircraftVisualState
     {
         public GameObject obj;
+        public GameObject shadowObj; // ★追加：地面の三角形の影
         public Vector3 velocityUnityPerSec; // 1秒あたりのUnity空間での移動ベクトル
         public Vector3 targetOffset;        // API更新時のズレ補正用オフセット
         public float currentTrack;          // 現在の向き
@@ -447,5 +467,50 @@ public class AdsbRadarCore : MonoBehaviour
         mesh.RecalculateNormals();
         mf.mesh = mesh;
     }
+
+        /// <summary>
+    /// 指定したローカル座標(x, z)における「地球の丸みを反映した地面のY座標」を返す
+    /// </summary>
+    private float GetCurvedGroundLocalY(float localX, float localZ)
+    {
+        const double EarthRadiusKm = 6371.0;
+        double maxAltKm = maxAltitudeFeet * 0.0003048;
+
+        float horizRatio = new Vector2(localX, localZ).magnitude / domeRadiusUnity;
+        float distKm = horizRatio * maxRangeKm;
+        double dropKm = (distKm * distKm) / (2.0 * EarthRadiusKm);
+
+        return -(float)(dropKm / maxAltKm) * domeRadiusUnity;
+    }
+
+    /// <summary>
+    /// 進行方向（Z+）を頂点とする平らな三角形の影オブジェクトを生成する
+    /// </summary>
+    private GameObject CreateTriangleShadowObject(string hex)
+    {
+        GameObject shadow = new GameObject($"Shadow_{hex}");
+        shadow.transform.SetParent(domeRoot, false);
+
+        MeshFilter mf = shadow.AddComponent<MeshFilter>();
+        MeshRenderer mr = shadow.AddComponent<MeshRenderer>();
+
+        // 鋭角な二等辺三角形（Z+が機首方向）
+        Mesh mesh = new Mesh { name = "TriangleShadowMesh" };
+        mesh.vertices = new Vector3[]
+        {
+            new Vector3( 0.000f, 0f,  0.028f), // 先端（機首）
+            new Vector3( 0.015f, 0f, -0.018f), // 右翼端
+            new Vector3(-0.015f, 0f, -0.018f)  // 左翼端
+        };
+        mesh.triangles = new int[] { 0, 1, 2 };
+        mesh.RecalculateNormals();
+        mf.mesh = mesh;
+
+        Shader shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Color");
+        mr.material = new Material(shader);
+
+        return shadow;
+    }
+
 
 }

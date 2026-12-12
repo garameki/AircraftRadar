@@ -15,3 +15,6 @@
 *.apk
 *.aab
 SpringWithAccellarationSensor_BackUpThisFolder_ButDontShipItWithYourGame/
+
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
