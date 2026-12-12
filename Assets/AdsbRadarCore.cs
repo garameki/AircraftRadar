@@ -38,6 +38,7 @@ public class AdsbRadarCore : MonoBehaviour
     private void Start()
     {
         if (domeRoot == null) domeRoot = this.transform;
+        CreateCurvedGroundMesh(); // ★追加
         StartCoroutine(InitializeAndPollRoutine());
     }
 
@@ -51,6 +52,8 @@ public class AdsbRadarCore : MonoBehaviour
             Debug.LogError("[Radar] 現在地の取得に失敗したため、レーダーを開始できません。");
             yield break;
         }
+
+        SpawnLandmarks();
 
         // 2. 航空機データを定期取得
         var wait = new WaitForSeconds(fetchInterval);
@@ -186,11 +189,13 @@ public class AdsbRadarCore : MonoBehaviour
         double maxAltKm = maxAltitudeFeet * 0.0003048;
         float normY = (float)(upKm / maxAltKm);
 
-        Vector3 normalizedPos = new Vector3(normX, Mathf.Max(0f, normY), normZ);
-
-        if (normalizedPos.magnitude > 1.0f)
+        Vector3 normalizedPos = new Vector3(normX, normY, normZ);
+        Vector2 horiz = new Vector2(normalizedPos.x, normalizedPos.z);
+        if (horiz.magnitude > 1.0f)
         {
-            normalizedPos = normalizedPos.normalized;
+            horiz.Normalize();
+            normalizedPos.x = horiz.x;
+            normalizedPos.z = horiz.y;
         }
 
         return normalizedPos * domeRadiusUnity;
@@ -292,6 +297,12 @@ public class AdsbRadarCore : MonoBehaviour
     {
         // 東京スカイツリー (緯度: 35.710063, 経度: 139.8107, 高さ: 634m ≒ 2080ft)
         CreateLandmark("Tokyo_Skytree", 35.710063, 139.8107, 2080f, Color.cyan);
+        CreateLandmark("Mt.Akagi",36.541693, 139.1772, 5492f, Color.brown);
+        CreateLandmark("Mt.Haruna",36.475605, 138.894854, 4629f, Color.brown);
+        CreateLandmark("Mt.Fuji",35.361324, 138.727449, 12388f, Color.brown);
+        CreateLandmark("HND",35.548730, 139.777929, 1f, Color.blue);
+        CreateLandmark("NRT",35.770987, 140.384476, 1f, Color.blue);
+        CreateLandmark("OKO",35.7433061, 139.339746, 463f, Color.blue);
     }
 
     private void CreateLandmark(string landmarkName, double lat, double lon, float heightFeet, Color color)
@@ -313,4 +324,70 @@ public class AdsbRadarCore : MonoBehaviour
         // 4. 色を適用（半透明や発光マテリアルにするとレーダーらしくなります）
         ApplyColor(cube, color);
     }
+
+    //------------------地面---------------------------
+    [Header("Landmarks")]
+    [SerializeField] private Color groundColor = new Color(0.03f, 0.12f, 0.05f, 1.0f); // ★追加
+    private void CreateCurvedGroundMesh()
+    {
+        GameObject groundObj = new GameObject("RadarGround");
+        groundObj.transform.SetParent(domeRoot, false);
+
+        MeshFilter mf = groundObj.AddComponent<MeshFilter>();
+        MeshRenderer mr = groundObj.AddComponent<MeshRenderer>();
+
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+        Material mat = new Material(shader);
+        mat.color = groundColor;
+        if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", groundColor);
+        mr.material = mat;
+
+        int angularSegments = 36;
+        int radialSegments = 10;
+        List<Vector3> vertices = new List<Vector3> { Vector3.zero };
+        List<int> triangles = new List<int>();
+
+        const double EarthRadiusKm = 6371.0;
+        double maxAltKm = maxAltitudeFeet * 0.0003048;
+
+        for (int r = 1; r <= radialSegments; r++)
+        {
+            float t = (float)r / radialSegments;
+            float distKm = t * maxRangeKm;
+            float unityRadius = t * domeRadiusUnity;
+            double dropKm = (distKm * distKm) / (2.0 * EarthRadiusKm);
+            float unityY = -(float)(dropKm / maxAltKm) * domeRadiusUnity;
+
+            for (int a = 0; a < angularSegments; a++)
+            {
+                float angleRad = (float)a / angularSegments * Mathf.PI * 2f;
+                vertices.Add(new Vector3(Mathf.Cos(angleRad) * unityRadius, unityY, Mathf.Sin(angleRad) * unityRadius));
+            }
+        }
+
+        for (int a = 0; a < angularSegments; a++)
+        {
+            int nextA = (a + 1) % angularSegments;
+            triangles.Add(0); triangles.Add(1 + nextA); triangles.Add(1 + a);
+        }
+
+        for (int r = 1; r < radialSegments; r++)
+        {
+            int ringStart = 1 + (r - 1) * angularSegments;
+            int nextRingStart = 1 + r * angularSegments;
+            for (int a = 0; a < angularSegments; a++)
+            {
+                int nextA = (a + 1) % angularSegments;
+                int v0 = ringStart + a, v1 = ringStart + nextA;
+                int v2 = nextRingStart + a, v3 = nextRingStart + nextA;
+                triangles.Add(v0); triangles.Add(v1); triangles.Add(v2);
+                triangles.Add(v1); triangles.Add(v3); triangles.Add(v2);
+            }
+        }
+
+        Mesh mesh = new Mesh { name = "CurvedRadarGroundMesh", vertices = vertices.ToArray(), triangles = triangles.ToArray() };
+        mesh.RecalculateNormals();
+        mf.mesh = mesh;
+    }
+
 }
