@@ -351,6 +351,7 @@ GameObject:
   - component: {fileID: 267441243}
   - component: {fileID: 267441245}
   - component: {fileID: 267441244}
+  - component: {fileID: 267441246}
   m_Layer: 0
   m_Name: Label E
   m_TagString: Untagged
@@ -521,6 +522,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &267441246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267441242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fd6ede4a77bdc4db1f715a87f2bb4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FaceCamera
 --- !u!1 &275674840
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,6 +545,7 @@ GameObject:
   - component: {fileID: 275674841}
   - component: {fileID: 275674843}
   - component: {fileID: 275674842}
+  - component: {fileID: 275674844}
   m_Layer: 0
   m_Name: Label N
   m_TagString: Untagged
@@ -702,6 +716,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &275674844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275674840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fd6ede4a77bdc4db1f715a87f2bb4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FaceCamera
 --- !u!1001 &279744536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -850,13 +876,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.050901007, y: -0.97017795, z: 0.14672796, w: -0.18610457}
-  m_LocalPosition: {x: -1.1800016, y: 58.23, z: 139.28}
+  m_LocalRotation: {x: 0.19936788, y: 0, z: 0, w: 0.97992474}
+  m_LocalPosition: {x: 0, y: 60, z: -140}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1102215532}
-  m_LocalEulerAnglesHint: {x: 15.412, y: -202.959, z: -9.155}
+  m_LocalEulerAnglesHint: {x: 23, y: 0, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1630,7 +1656,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1102215532}
   m_Layer: 0
-  m_Name: CameraBase
+  m_Name: CameraPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1644,7 +1670,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1102215531}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1725,6 +1751,7 @@ GameObject:
   - component: {fileID: 1228615908}
   - component: {fileID: 1228615910}
   - component: {fileID: 1228615909}
+  - component: {fileID: 1228615911}
   m_Layer: 0
   m_Name: Label S
   m_TagString: Untagged
@@ -1895,6 +1922,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1228615911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228615907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fd6ede4a77bdc4db1f715a87f2bb4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FaceCamera
 --- !u!1001 &1320608924
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7768,6 +7807,7 @@ GameObject:
   - component: {fileID: 1696642819}
   - component: {fileID: 1696642821}
   - component: {fileID: 1696642820}
+  - component: {fileID: 1696642822}
   m_Layer: 0
   m_Name: Label W
   m_TagString: Untagged
@@ -7938,6 +7978,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1696642822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696642818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fd6ede4a77bdc4db1f715a87f2bb4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FaceCamera
 --- !u!1001 &1745575745
 PrefabInstance:
   m_ObjectHideFlags: 0
