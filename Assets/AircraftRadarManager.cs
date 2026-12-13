@@ -80,22 +80,19 @@ public class AircraftRadarManager : MonoBehaviour
         return new Vector3(x, y, z);
     }
 
-    public void UpdateAircraft(int index, string hex, string flight, float lat, float lon, int altFt, float speedKt, float trackDeg)
+   public void UpdateAircraft(int index, string hex, string flight, float lat, float lon, int altFt, float speedKt, float trackDeg, float seenSeconds = 0f)
     {
         if (_aircraftPoolArray == null || index < 0 || index >= _aircraftPoolArray.Length) return;
 
         AircraftData ac = _aircraftPoolArray[index];
+        bool wasInactive = !ac.gameObject.activeInHierarchy;
         ac.gameObject.SetActive(true);
-        ac.UpdateData(hex, flight, lat, lon, altFt, speedKt, trackDeg);
+        ac.UpdateData(hex, flight, lat, lon, altFt, speedKt, trackDeg, seenSeconds);
 
         Vector3 pos = LatLonAltToUnityPosition(lat, lon, altFt);
-        ac.transform.position = pos;
+        // 初回表示時は即座に配置、更新時は推測航法と滑らかに同期
+        ac.SyncPosition(pos, wasInactive);
         ac.transform.rotation = Quaternion.Euler(0f, trackDeg, 0f);
-
-        // 北(Z+)を0度とした時計回りの方位角(0〜360度)を計算
-        float angle = Mathf.Atan2(pos.x, pos.z) * Mathf.Rad2Deg;
-        if (angle < 0f) angle += 360f;
-        ac.targetAngle = angle;
     }
 
     private void PlaceDummyAircrafts()
@@ -106,8 +103,9 @@ public class AircraftRadarManager : MonoBehaviour
             float dummyLon = (float)(centerLon + Random.Range(-0.9f, 0.9f));
             int dummyAlt = Random.Range(3000, 38000);
             float dummyTrack = Random.Range(0f, 360f);
+            float dummyTi = Random.Range(0f, 45f); // 動作確認用に0〜45秒の初期経過時間を設定
 
-            UpdateAircraft(i, $"TEST{i:00}", $"FLT{100 + i}", dummyLat, dummyLon, dummyAlt, 450f, dummyTrack);
+            UpdateAircraft(i, $"TEST{i:00}", $"FLT{100 + i}", dummyLat, dummyLon, dummyAlt, 450f, dummyTrack, dummyTi);
         }
     }
 }
