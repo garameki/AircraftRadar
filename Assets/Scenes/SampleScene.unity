@@ -167,6 +167,18 @@ PrefabInstance:
       value: AircraftIcon (7)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -209,7 +221,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &107147952 stripped
 Transform:
@@ -229,6 +244,18 @@ PrefabInstance:
       value: AircraftIcon (8)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -271,7 +298,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &159648029 stripped
 Transform:
@@ -291,6 +321,18 @@ PrefabInstance:
       value: AircraftIcon (9)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -333,7 +375,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &260334759 stripped
 Transform:
@@ -741,6 +786,18 @@ PrefabInstance:
       value: AircraftIcon (19)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -783,7 +840,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &279744537 stripped
 Transform:
@@ -940,6 +1000,18 @@ PrefabInstance:
       value: AircraftIcon (5)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -982,7 +1054,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &332839331 stripped
 Transform:
@@ -1002,6 +1077,18 @@ PrefabInstance:
       value: AircraftIcon (13)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1044,7 +1131,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &349169020 stripped
 Transform:
@@ -1191,6 +1281,18 @@ PrefabInstance:
       value: AircraftIcon (12)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1233,7 +1335,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &492010161 stripped
 Transform:
@@ -1253,6 +1358,18 @@ PrefabInstance:
       value: AircraftIcon (11)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1295,7 +1412,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &594908049 stripped
 Transform:
@@ -1315,6 +1435,18 @@ PrefabInstance:
       value: AircraftIcon (3)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1357,7 +1489,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &735437903 stripped
 Transform:
@@ -1473,6 +1608,18 @@ PrefabInstance:
       value: AircraftIcon (16)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1515,7 +1662,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &928503899 stripped
 Transform:
@@ -1535,6 +1685,18 @@ PrefabInstance:
       value: AircraftIcon (4)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1577,7 +1739,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &976461358 stripped
 Transform:
@@ -1597,6 +1762,18 @@ PrefabInstance:
       value: AircraftIcon (6)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1639,7 +1816,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1071340460 stripped
 Transform:
@@ -1691,6 +1871,18 @@ PrefabInstance:
       value: AircraftIcon (15)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1733,7 +1925,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1125102329 stripped
 Transform:
@@ -1947,6 +2142,18 @@ PrefabInstance:
       value: AircraftIcon (2)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -1989,7 +2196,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1320608925 stripped
 Transform:
@@ -7685,6 +7895,18 @@ PrefabInstance:
       value: AircraftIcon (17)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -7727,7 +7949,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1443212934 stripped
 Transform:
@@ -7747,6 +7972,18 @@ PrefabInstance:
       value: AircraftIcon (10)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -7789,7 +8026,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1678483810 stripped
 Transform:
@@ -8003,6 +8243,18 @@ PrefabInstance:
       value: AircraftIcon (1)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -8045,7 +8297,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1745575746 stripped
 Transform:
@@ -8065,6 +8320,18 @@ PrefabInstance:
       value: AircraftIcon (18)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -8107,7 +8374,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1752728523 stripped
 Transform:
@@ -8127,6 +8397,18 @@ PrefabInstance:
       value: AircraftIcon (14)
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -8169,7 +8451,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!4 &1875189633 stripped
 Transform:
@@ -8323,6 +8608,18 @@ PrefabInstance:
       value: AircraftIcon
       objectReference: {fileID: 0}
     - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.4790802
       objectReference: {fileID: 0}
@@ -8365,7 +8662,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5167705013630653233, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

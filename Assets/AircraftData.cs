@@ -1,4 +1,6 @@
 using UnityEngine;
+using TMPro;
+
 
 public class AircraftData : MonoBehaviour
 {
@@ -42,6 +44,10 @@ public class AircraftData : MonoBehaviour
     [Tooltip("針が通過したときの矢印の発光倍率")]
     public float arrowPingIntensity = 4.0f;
 
+    [Header("便名ラベル表示")]
+    public TextMeshPro callsignLabel; // Prefab内のCallsignTextを自動取得
+
+
     private const float KnotsToKmPerSec = 1.852f / 3600f;
 
     private Vector3 _predictedPosition;
@@ -63,6 +69,13 @@ public class AircraftData : MonoBehaviour
     {
         _renderer = GetComponentInChildren<Renderer>();
         _propBlock = new MaterialPropertyBlock();
+
+        // 子オブジェクトからTextMeshProを自動取得
+        if (callsignLabel == null)
+        {
+            callsignLabel = GetComponentInChildren<TextMeshPro>();
+        }
+
         CreateGroundArrow();
         UpdateVisualColor();
     }
@@ -245,6 +258,17 @@ public class AircraftData : MonoBehaviour
             _arrowPropBlock.SetColor(BaseColorID, currentArrowColor);
             _arrowRenderer.SetPropertyBlock(_arrowPropBlock);
         }
+
+        // 3. 便名テキストの色も状態色とスウィープ発光に連動
+        if (callsignLabel != null)
+        {
+            Color textIdle = statusColor * 0.6f;
+            textIdle.a = 0.85f;
+            Color textBright = statusColor * 1.5f;
+            textBright.a = 1.0f;
+            callsignLabel.color = Color.Lerp(textIdle, textBright, pingT);
+            callsignLabel.text = $"{flight}\n<size=70%>{altitude:N0}ft</size>";
+        }
     }
 
     /// <summary>
@@ -261,5 +285,12 @@ public class AircraftData : MonoBehaviour
         track = trk;
         elapsedSeconds = seenSeconds; // dump1090のTi(経過秒数)をセット
         isActiveData = true;
+
+        // 便名テキストを更新（空ならhexコードを表示）
+        if (callsignLabel != null)
+        {
+            callsignLabel.text = flight;
+        }
+
     }
 }
