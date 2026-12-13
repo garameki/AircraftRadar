@@ -1,0 +1,113 @@
+using UnityEngine;
+
+public class AircraftRadarManager : MonoBehaviour
+{
+    [Header("レーダー基準座標（中心 0,0,0）")]
+    public double centerLat = 36.3441287;
+    public double centerLon = 139.0353159;
+
+    [Header("連携コンポーネント")]
+    public Transform aircraftPool;
+    public RadarSweepController sweepController; // 針の回転スクリプト
+
+    [Header("スウィープ検知設定")]
+    [Tooltip("針が通過したとみなす角度の幅（度）")]
+    public float pingAngleThreshold = 4.0f;
+
+    [Header("テスト用：起動時にダミー20機を配置する")]
+    public bool spawnDummyOnStart = true;
+
+    private const double KmPerDegLat = 111.32;
+    private double _kmPerDegLon;
+    private const float FtToKm = 0.0003048f;
+
+    private AircraftData[] _aircraftPoolArray;
+    private float _prevSweepAngle;
+
+    void Awake()
+    {
+        _kmPerDegLon = KmPerDegLat * System.Math.Cos(centerLat * System.Math.PI / 180.0);
+
+        if (aircraftPool != null)
+        {
+            _aircraftPoolArray = aircraftPool.GetComponentsInChildren<AircraftData>(true);
+        }
+    }
+
+    void Start()
+    {
+        if (sweepController != null)
+        {
+            _prevSweepAngle = sweepController.CurrentAngle;
+        }
+
+        if (spawnDummyOnStart && _aircraftPoolArray != null)
+        {
+            PlaceDummyAircrafts();
+        }
+    }
+
+    void Update()
+    {
+        if (sweepController == null || _aircraftPoolArray == null) return;
+
+        // シェーダー側の回転方向と合わせるために角度の向きを反転
+        float currentAngle = (360f - sweepController.CurrentAngle) % 360f;
+
+        // 20機すべてに対して、今フレームで針が機体の角度を通過したかチェック
+        for (int i = 0; i < _aircraftPoolArray.Length; i++)
+        {
+            AircraftData ac = _aircraftPoolArray[i];
+            if (!ac.gameObject.activeInHierarchy) continue;
+
+            // 現在の針の角度と機体の方位角の差がしきい値以内なら発光させる
+            float diff = Mathf.Abs(Mathf.DeltaAngle(currentAngle, ac.targetAngle));
+            if (diff <= pingAngleThreshold)
+            {
+                ac.TriggerRadarPing();
+            }
+        }
+
+        _prevSweepAngle = currentAngle;
+    }
+
+    public Vector3 LatLonAltToUnityPosition(double lat, double lon, int altitudeFt)
+    {
+        float x = (float)((lon - centerLon) * _kmPerDegLon);
+        float z = (float)((lat - centerLat) * KmPerDegLat);
+        float y = altitudeFt * FtToKm;
+
+        return new Vector3(x, y, z);
+    }
+
+    public void UpdateAircraft(int index, string hex, string flight, float lat, float lon, int altFt, float speedKt, float trackDeg)
+    {
+        if (_aircraftPoolArray == null || index < 0 || index >= _aircraftPoolArray.Length) return;
+
+        AircraftData ac = _aircraftPoolArray[index];
+        ac.gameObject.SetActive(true);
+        ac.UpdateData(hex, flight, lat, lon, altFt, speedKt, trackDeg);
+
+        Vector3 pos = LatLonAltToUnityPosition(lat, lon, altFt);
+        ac.transform.position = pos;
+        ac.transform.rotation = Quaternion.Euler(0f, trackDeg, 0f);
+
+        // 北(Z+)を0度とした時計回りの方位角(0〜360度)を計算
+        float angle = Mathf.Atan2(pos.x, pos.z) * Mathf.Rad2Deg;
+        if (angle < 0f) angle += 360f;
+        ac.targetAngle = angle;
+    }
+
+    private void PlaceDummyAircrafts()
+    {
+        for (int i = 0; i < _aircraftPoolArray.Length; i++)
+        {
+            float dummyLat = (float)(centerLat + Random.Range(-0.8f, 0.8f));
+            float dummyLon = (float)(centerLon + Random.Range(-0.9f, 0.9f));
+            int dummyAlt = Random.Range(3000, 38000);
+            float dummyTrack = Random.Range(0f, 360f);
+
+            UpdateAircraft(i, $"TEST{i:00}", $"FLT{100 + i}", dummyLat, dummyLon, dummyAlt, 450f, dummyTrack);
+        }
+    }
+}
