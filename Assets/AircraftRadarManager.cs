@@ -6,6 +6,11 @@ public class AircraftRadarManager : MonoBehaviour
     public double centerLat = 36.3441287;
     public double centerLon = 139.0353159;
 
+    [Header("高度表示の強調倍率")]
+    [Tooltip("1.0 = 実寸(1ユニット=1km)、2.0〜3.0 = 高度差を分かりやすく強調")]
+    [Range(0.5f, 10.0f)]
+    public float altitudeScale = 2.0f;
+
     [Header("連携コンポーネント")]
     public Transform aircraftPool;
     public RadarSweepController sweepController; // 針の回転スクリプト
@@ -73,10 +78,19 @@ public class AircraftRadarManager : MonoBehaviour
             PlaceDummyAircrafts();
         }
     }
+    private float _lastAltitudeScale = -1f;
 
     void Update()
     {
         if (sweepController == null || _aircraftPoolArray == null) return;
+
+ // Inspectorで高度倍率が変更されたら、全機体の高さを即座に再計算
+        if (!Mathf.Approximately(_lastAltitudeScale, altitudeScale))
+        {
+            _lastAltitudeScale = altitudeScale;
+            RefreshAllAltitudes();
+        }
+
 
         // シェーダー側の回転方向と合わせるために角度の向きを反転
         float currentAngle = (360f - sweepController.CurrentAngle) % 360f;
@@ -102,7 +116,7 @@ public class AircraftRadarManager : MonoBehaviour
     {
         float x = (float)((lon - centerLon) * _kmPerDegLon);
         float z = (float)((lat - centerLat) * KmPerDegLat);
-        float y = altitudeFt * FtToKm;
+        float y = altitudeFt * FtToKm * altitudeScale;
 
         return new Vector3(x, y, z);
     }
@@ -135,4 +149,23 @@ public class AircraftRadarManager : MonoBehaviour
             UpdateAircraft(i, $"TEST{i:00}", $"FLT{100 + i}", dummyLat, dummyLon, dummyAlt, 450f, dummyTrack, dummyTi);
         }
     }
+
+        /// <summary>
+    /// 高度倍率（altitudeScale）が変わったときに全機体のY座標を即座に更新する
+    /// </summary>
+    public void RefreshAllAltitudes()
+    {
+        if (_aircraftPoolArray == null) return;
+        for (int i = 0; i < _aircraftPoolArray.Length; i++)
+        {
+            AircraftData ac = _aircraftPoolArray[i];
+            if (!ac.gameObject.activeInHierarchy || !ac.isActiveData) continue;
+
+            float newY = ac.altitude * FtToKm * altitudeScale;
+            Vector3 pos = ac.transform.position;
+            ac.transform.position = new Vector3(pos.x, newY, pos.z);
+            ac.SyncPosition(new Vector3(pos.x, newY, pos.z), true);
+        }
+    }
+
 }
