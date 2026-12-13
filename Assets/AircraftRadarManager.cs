@@ -24,15 +24,42 @@ public class AircraftRadarManager : MonoBehaviour
     private AircraftData[] _aircraftPoolArray;
     private float _prevSweepAngle;
 
-    void Awake()
+        void Awake()
     {
-        _kmPerDegLon = KmPerDegLat * System.Math.Cos(centerLat * System.Math.PI / 180.0);
+        UpdateLonScale();
 
         if (aircraftPool != null)
         {
             _aircraftPoolArray = aircraftPool.GetComponentsInChildren<AircraftData>(true);
         }
     }
+
+    private void UpdateLonScale()
+    {
+        _kmPerDegLon = KmPerDegLat * System.Math.Cos(centerLat * System.Math.PI / 180.0);
+    }
+
+    /// <summary>
+    /// API等から新しい中心位置(緯度・経度)を受け取ったときに呼び出す
+    /// </summary>
+    public void SetRadarCenter(double newLat, double newLon)
+    {
+        centerLat = newLat;
+        centerLon = newLon;
+        UpdateLonScale();
+
+        // すでに表示中の全20機のUnity座標(X, Y, Z)を新しい中心基準で即座に再計算
+        if (_aircraftPoolArray == null) return;
+        for (int i = 0; i < _aircraftPoolArray.Length; i++)
+        {
+            AircraftData ac = _aircraftPoolArray[i];
+            if (!ac.gameObject.activeInHierarchy || !ac.isActiveData) continue;
+
+            Vector3 newPos = LatLonAltToUnityPosition(ac.lat, ac.lon, ac.altitude);
+            ac.SyncPosition(newPos, true);
+        }
+    }
+
 
     void Start()
     {
