@@ -44,4 +44,23 @@ public class AirlinePresenter : MonoBehaviour
         List<AirlineDisplayRow> sorted = _repository.BuildSortedRows(codes);
         tableView.Render(sorted);
     }
+
+        // （既存のコードの最後に以下を追加）
+
+    [ContextMenu("テスト：JAL・ANA・ITYを受信した状態にする")]
+    public void DebugSimulateActiveAirlines()
+    {
+        var mockCodes = new HashSet<string> { "JAL", "ANA", "ITY" };
+        OnActiveAirlinesUpdated(mockCodes);
+        Debug.Log("[Test] JAL, ANA, ITY を受信中として表をソートしました。");
+    }
+
+    [ContextMenu("テスト：受信機体ゼロ（すべて通常表示）に戻す")]
+    public void DebugClearActiveAirlines()
+    {
+        var emptyCodes = new HashSet<string>();
+        OnActiveAirlinesUpdated(emptyCodes);
+        Debug.Log("[Test] 受信機体をクリアしました。");
+    }
+
 }

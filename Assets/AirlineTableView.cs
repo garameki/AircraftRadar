@@ -10,8 +10,8 @@ public class AirlineTableView : MonoBehaviour
     public GameObject rowPrefab;
 
     [Header("行のハイライト色設定")]
-    public Color activeRowBgColor = new Color(0.08f, 0.35f, 0.15f, 0.9f);   // 受信中の行（濃い緑）
-    public Color normalRowBgColor = new Color(0.08f, 0.10f, 0.12f, 0.75f);  // 通常の行
+    public Color activeRowBgColor = new Color(0.08f, 0.35f, 0.15f, 0.9f);
+    public Color normalRowBgColor = new Color(0.08f, 0.10f, 0.12f, 0.75f);
     public Color activeTextColor = new Color(0.4f, 1.0f, 0.5f, 1.0f);
     public Color normalTextColor = new Color(0.85f, 0.85f, 0.85f, 1.0f);
 
@@ -21,18 +21,17 @@ public class AirlineTableView : MonoBehaviour
     {
         public GameObject Root;
         public Image Background;
-        public TextMeshProUGUI CodeText;
-        public TextMeshProUGUI NameText;
+        public TextMeshProUGUI TwoLetterText;   // 1番目：2レターコード
+        public TextMeshProUGUI CodeText;        // 2番目：3レターコード
+        public TextMeshProUGUI NameText;        // 3番目：航空会社名（日本語）
+        public TextMeshProUGUI EnglishNameText; // 4番目：航空会社名（英語）
+        public TextMeshProUGUI CountryText;     // 5番目：国籍
     }
 
-    /// <summary>
-    /// ソート済みの表示データを受け取ってScroll Viewを描画更新する
-    /// </summary>
     public void Render(List<AirlineDisplayRow> sortedRows)
     {
         if (contentContainer == null || rowPrefab == null || sortedRows == null) return;
 
-        // 足りない分の行UIをプールに生成
         while (_rowPool.Count < sortedRows.Count)
         {
             GameObject obj = Instantiate(rowPrefab, contentContainer);
@@ -42,13 +41,15 @@ public class AirlineTableView : MonoBehaviour
             {
                 Root = obj,
                 Background = obj.GetComponent<Image>(),
-                CodeText = texts.Length > 0 ? texts[0] : null,
-                NameText = texts.Length > 1 ? texts[1] : null
+                TwoLetterText   = texts.Length > 0 ? texts[0] : null,
+                CodeText        = texts.Length > 1 ? texts[1] : null,
+                NameText        = texts.Length > 2 ? texts[2] : null,
+                EnglishNameText = texts.Length > 3 ? texts[3] : null,
+                CountryText     = texts.Length > 4 ? texts[4] : null
             };
             _rowPool.Add(cache);
         }
 
-        // データを各行UIへ反映
         for (int i = 0; i < _rowPool.Count; i++)
         {
             RowViewCache rowUI = _rowPool[i];
@@ -57,16 +58,14 @@ public class AirlineTableView : MonoBehaviour
                 AirlineDisplayRow data = sortedRows[i];
                 rowUI.Root.SetActive(true);
 
-                if (rowUI.CodeText != null)
-                {
-                    rowUI.CodeText.text = data.Icao3;
-                    rowUI.CodeText.color = data.IsActiveInRadar ? activeTextColor : normalTextColor;
-                }
-                if (rowUI.NameText != null)
-                {
-                    rowUI.NameText.text = data.AirlineName;
-                    rowUI.NameText.color = data.IsActiveInRadar ? activeTextColor : normalTextColor;
-                }
+                Color textColor = data.IsActiveInRadar ? activeTextColor : normalTextColor;
+
+                ApplyCell(rowUI.TwoLetterText, data.Iata2, textColor);
+                ApplyCell(rowUI.CodeText, data.Icao3, textColor);
+                ApplyCell(rowUI.NameText, data.AirlineName, textColor);
+                ApplyCell(rowUI.EnglishNameText, data.NameEn, textColor);
+                ApplyCell(rowUI.CountryText, data.Country, textColor);
+
                 if (rowUI.Background != null)
                 {
                     rowUI.Background.color = data.IsActiveInRadar ? activeRowBgColor : normalRowBgColor;
@@ -77,5 +76,12 @@ public class AirlineTableView : MonoBehaviour
                 rowUI.Root.SetActive(false);
             }
         }
+    }
+
+    private void ApplyCell(TextMeshProUGUI label, string text, Color color)
+    {
+        if (label == null) return;
+        label.text = text;
+        label.color = color;
     }
 }

@@ -14,8 +14,11 @@ public class AirlineMasterRecord
 
 public class AirlineDisplayRow
 {
-    public string Icao3;
+    public string Iata2;      // 追加：2レターコード
+    public string Icao3;      // 3レターコード
     public string AirlineName;
+    public string NameEn;      // 英語名
+    public string Country;    // 追加：国籍
     public bool IsActiveInRadar; // 現在受信中の航空機に該当するか
 }
 
@@ -87,8 +90,11 @@ public class AirlineRepository
 
             var row = new AirlineDisplayRow
             {
+                Iata2 = rec.iata2,
                 Icao3 = rec.icao3,
                 AirlineName = displayName,
+                NameEn = rec.nameEn,
+                Country = rec.country,
                 IsActiveInRadar = isActive
             };
 
@@ -111,8 +117,11 @@ public class AirlineRepository
                 if (string.IsNullOrEmpty(code) || matchedCodes.Contains(code)) continue;
                 activeRows.Add(new AirlineDisplayRow
                 {
+                    Iata2 = "--",
                     Icao3 = code.ToUpperInvariant(),
                     AirlineName = "(未登録の航空会社)",
+                    NameEn = "Unknown Airline",
+                    Country = "",
                     IsActiveInRadar = true
                 });
             }
