@@ -103,7 +103,7 @@ public class AircraftData : MonoBehaviour
             float speedKmPerSec = speed * KnotsToKmPerSec;
             float rad = track * Mathf.Deg2Rad;
 
-            Vector3 velocity = new Vector3(Mathf.Sin(rad), 0f, Mathf.Cos(rad)) * speedKmPerSec;
+            Vector3 velocity = new Vector3(-Mathf.Sin(rad), 0f, -Mathf.Cos(rad)) * speedKmPerSec;
             _predictedPosition += velocity * Time.deltaTime;
 
             transform.position = Vector3.Lerp(transform.position, _predictedPosition, Time.deltaTime * positionSmoothSpeed);
