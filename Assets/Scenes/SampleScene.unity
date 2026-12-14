@@ -1872,10 +1872,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadarCameraController
   useCompass: 1
-  disableCompassOnManualDrag: 1
+  autoResumeCompassDelay: 3
   dragSensitivity: 0.25
   smoothSpeed: 8
+  sensorAveragingFactor: 0.15
+  deadbandDegrees: 2.7
   headingOffset: 0
+  showDebugInfo: 1
 --- !u!1001 &1125102328
 PrefabInstance:
   m_ObjectHideFlags: 0
