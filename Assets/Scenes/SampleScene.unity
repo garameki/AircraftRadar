@@ -8524,6 +8524,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1941621506}
   - component: {fileID: 1941621507}
+  - component: {fileID: 1941621508}
+  - component: {fileID: 1941621509}
   m_Layer: 0
   m_Name: RadarSystem
   m_TagString: Untagged
@@ -8565,7 +8567,43 @@ MonoBehaviour:
   aircraftPool: {fileID: 2105436539}
   sweepController: {fileID: 902226181}
   pingAngleThreshold: 4
-  spawnDummyOnStart: 1
+  expireSeconds: 60
+  spawnDummyOnStart: 0
+--- !u!114 &1941621508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1941621504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22f5e2791cd69f740bdc1adcaf35b6dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GpsLocationUpdater
+  radarManager: {fileID: 1941621507}
+  updateIntervalSeconds: 15
+  desiredAccuracyMeters: 10
+  updateDistanceMeters: 5
+  gpsStatusText: "\u672A\u958B\u59CB"
+  currentLat: 0
+  currentLon: 0
+--- !u!114 &1941621509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1941621504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6bc0e4b97ee565448a3c723b18ece01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdsbAPIClient
+  baseUrl: http://10.255.255.1:8000
+  appToken: your-secret-app-token
+  fetchInterval: 1.5
+  radarManager: {fileID: 1941621507}
 --- !u!1 &2105436538
 GameObject:
   m_ObjectHideFlags: 0
