@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -97,4 +99,34 @@ public class AdsbAPIClient : MonoBehaviour
             radarManager.SyncAircraftListFromApi(aircraftList);
         }
     }
+
+    // （既存の using はそのまま）
+
+    // AdsbAPIClient クラス内に以下を追加：
+    public event Action<HashSet<string>> OnActiveAirlineCodesChanged;
+    private static readonly Regex IcaoPrefixRegex = new Regex(@"^[A-Z]{3}", RegexOptions.Compiled);
+
+    private void NotifyActiveAirlines(AircraftItem[] aircraftList)
+    {
+        var activeCodes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (aircraftList != null)
+        {
+            for (int i = 0; i < aircraftList.Length; i++)
+            {
+                string flight = aircraftList[i].flight;
+                if (string.IsNullOrWhiteSpace(flight)) continue;
+
+                string trimmed = flight.Trim().ToUpperInvariant();
+                // 先頭3文字がアルファベット(例: JAL123 -> JAL)の場合のみ3レターコードとして抽出
+                // ※ JA001K のようなレジ番(数字混じり)は除外される
+                Match m = IcaoPrefixRegex.Match(trimmed);
+                if (m.Success)
+                {
+                    activeCodes.Add(m.Value);
+                }
+            }
+        }
+        OnActiveAirlineCodesChanged?.Invoke(activeCodes);
+    }
+
 }
