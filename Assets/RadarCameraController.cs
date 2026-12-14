@@ -82,10 +82,11 @@ public class RadarCameraController : MonoBehaviour
             // 2. コンパス自動追従中なら、不感帯（deadband）を超えたときだけ目標角度を更新
             if (!_isDragging && _manualOverrideTimer <= 0f && useCompass)
             {
-                float candidateYaw = _smoothedHeading + headingOffset;
+                float candidateYaw = (_smoothedHeading + headingOffset) % 360f;
+                if (candidateYaw < 0f) candidateYaw += 360f;
+
                 float diff = Mathf.Abs(Mathf.DeltaAngle(_targetYaw, candidateYaw));
 
-                // deadbandDegrees(例: 1.8度)以上の変化があったときだけ動かす
                 if (diff >= deadbandDegrees)
                 {
                     _targetYaw = candidateYaw;
@@ -96,62 +97,38 @@ public class RadarCameraController : MonoBehaviour
         _currentYaw = Mathf.LerpAngle(_currentYaw, _targetYaw, Time.deltaTime * smoothSpeed);
         transform.rotation = Quaternion.Euler(0f, _currentYaw, 0f);
     }
-
-    private bool TryGetDeviceHeading(out float headingDeg)
+      private bool TryGetDeviceHeading(out float headingDeg)
     {
         headingDeg = 0f;
 
 #if ENABLE_INPUT_SYSTEM
-        if (MagneticFieldSensor.current != null && MagneticFieldSensor.current.enabled)
+        if (AttitudeSensor.current != null && AttitudeSensor.current.enabled)
         {
-            Vector3 mag = MagneticFieldSensor.current.magneticField.ReadValue();
-            if (mag.sqrMagnitude > 0.01f)
+            Quaternion att = AttitudeSensor.current.attitude.ReadValue();
+            // センサー初期化直後のゼロクォータニオンを除外
+            if (att.x != 0f || att.y != 0f || att.z != 0f || att.w != 0f)
             {
-                Vector3 grav = (GravitySensor.current != null && GravitySensor.current.enabled)
-                    ? GravitySensor.current.gravity.ReadValue()
-                    : new Vector3(0f, -9.81f, 0f);
+                // Androidの右手系(Z上・Y北・X東)からUnityの左手系(Y上・Z北・X東)へ変換
+                Quaternion unityRot = new Quaternion(att.x, att.z, att.y, -att.w);
 
-                Vector3 down = -grav.normalized;
-                Vector3 east = Vector3.Cross(down, mag).normalized;
-                if (east.sqrMagnitude > 0.001f)
-                {
-                    Vector3 north = Vector3.Cross(east, down).normalized;
+                // 横画面(LandscapeLeft: USB端子が右)における「カメラが向いている奥方向」
+                // 画面の奥(Vector3.forward)と画面の上(Vector3.up)をブレンドすることで
+                // 水平置きでも垂直立てでも同じ方角を指す
+                Vector3 deviceForward = unityRot * new Vector3(0f, 0.3f, 1f).normalized;
 
-                    Vector3 forwardDevice = new Vector3(0f, 1f, -1f).normalized;
-                    Vector3 forwardHorizontal = Vector3.ProjectOnPlane(forwardDevice, down).normalized;
+                // 水平面(X-Z平面)上の北(Z+)基準の角度(0〜360度)を算出
+                float angle = Mathf.Atan2(deviceForward.x, deviceForward.z) * Mathf.Rad2Deg;
+                if (angle < 0f) angle += 360f;
 
-                    float northComp = Vector3.Dot(forwardHorizontal, north);
-                    float eastComp = Vector3.Dot(forwardHorizontal, east);
-
-                    // 東西反転修正済み（-eastComp）
-                    float angle = Mathf.Atan2(-eastComp, northComp) * Mathf.Rad2Deg;
-                    if (angle < 0f) angle += 360f;
-
-                    headingDeg = angle;
-                    _sensorSource = "Mag+Grav";
-                    return true;
-                }
-            }
-        }
-#endif
-
-        if (Input.compass.enabled)
-        {
-            float legacyHeading = Input.compass.trueHeading > 0.01f
-                ? Input.compass.trueHeading
-                : Input.compass.magneticHeading;
-
-            if (legacyHeading > 0.01f || Input.compass.timestamp > 0)
-            {
-                headingDeg = legacyHeading;
-                _sensorSource = "LegacyCompass";
+                headingDeg = angle;
+                _sensorSource = "Attitude(OS Fusion)";
                 return true;
             }
         }
-
-        _sensorSource = "Waiting...";
+#endif
         return false;
     }
+
 
     private void HandleManualInput()
     {
@@ -186,6 +163,29 @@ public class RadarCameraController : MonoBehaviour
         }
 #endif
     }
+
+        /// <summary>
+    /// 画面の自動回転（縦・横・逆さま）に合わせて方位角を自動補正する
+    /// </summary>
+    private float GetScreenOrientationOffset()
+    {
+        switch (Screen.orientation)
+        {
+            case ScreenOrientation.Portrait:
+                return 0f;
+            case ScreenOrientation.LandscapeLeft:
+                // 端末を反時計回り(左)に90度倒した状態 -> 物理的な上辺は左(-90度)を向くため+90度補正
+                return 90f;
+            case ScreenOrientation.LandscapeRight:
+                // 端末を時計回り(右)に90度倒した状態 -> 物理的な上辺は右(+90度)を向くため-90度補正
+                return -90f;
+            case ScreenOrientation.PortraitUpsideDown:
+                return 180f;
+            default:
+                return 0f;
+        }
+    }
+
 
     void OnGUI()
     {

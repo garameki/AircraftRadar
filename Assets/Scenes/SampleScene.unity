@@ -1876,7 +1876,7 @@ MonoBehaviour:
   dragSensitivity: 0.25
   smoothSpeed: 8
   sensorAveragingFactor: 0.15
-  deadbandDegrees: 2.7
+  deadbandDegrees: 1.9
   headingOffset: 0
   showDebugInfo: 1
 --- !u!1001 &1125102328
