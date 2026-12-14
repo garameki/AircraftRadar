@@ -98,6 +98,8 @@ public class AdsbAPIClient : MonoBehaviour
         {
             radarManager.SyncAircraftListFromApi(aircraftList);
         }
+        NotifyActiveAirlines(aircraftList);
+        
     }
 
     // （既存の using はそのまま）

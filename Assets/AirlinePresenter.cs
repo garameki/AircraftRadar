@@ -50,7 +50,7 @@ public class AirlinePresenter : MonoBehaviour
     [ContextMenu("テスト：JAL・ANA・ITYを受信した状態にする")]
     public void DebugSimulateActiveAirlines()
     {
-        var mockCodes = new HashSet<string> { "JAL", "ANA", "ITY" };
+        var mockCodes = new HashSet<string> { "JAL", "ANA", "BCS" };
         OnActiveAirlinesUpdated(mockCodes);
         Debug.Log("[Test] JAL, ANA, ITY を受信中として表をソートしました。");
     }
