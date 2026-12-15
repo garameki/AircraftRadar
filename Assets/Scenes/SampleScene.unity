@@ -1687,6 +1687,166 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   currentSunAltitude: 0
   currentSunAzimuth: 0
+--- !u!1 &461248156
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 461248158}
+  - component: {fileID: 461248160}
+  - component: {fileID: 461248159}
+  m_Layer: 0
+  m_Name: CenterAxisLine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &461248158
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461248156}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &461248159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461248156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c720570a8b4827448a1d9fc0659698b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RadarCenterAxisLine
+  radarManager: {fileID: 1941621507}
+  lineMaterial: {fileID: 2100000, guid: 314db65a18d8252489751d212aefd76a, type: 2}
+  lineColor: {r: 1, g: 1, b: 1, a: 0.7}
+  maxAltitudeFeet: 40000
+  lineWidth: 0.25
+--- !u!120 &461248160
+LineRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461248156}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Positions:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 1
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 1
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
 --- !u!1001 &492010160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3096,6 +3256,89 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
   m_PrefabInstance: {fileID: 1320608924}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1330672822
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1330672824}
+  - component: {fileID: 1330672823}
+  m_Layer: 0
+  m_Name: Landmarks
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1330672823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330672822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8b1f12560c00df4f87863e48ae5356e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RadarLandmarkManager
+  radarManager: {fileID: 1941621507}
+  landmarkMaterial: {fileID: 2100000, guid: 314db65a18d8252489751d212aefd76a, type: 2}
+  landmarkColor: {r: 0.2, g: 0.85, b: 1, a: 0.85}
+  baseWidthKm: 3.5
+  minConeHeightKm: 2
+  elevationMultiplier: 1.5
+  groundYOffset: 0.05
+  japaneseFont: {fileID: 11400000, guid: f03038267be195049b8b41dea227a724, type: 2}
+  labelFontSize: 24
+  labelColor: {r: 0.5, g: 0.95, b: 1, a: 1}
+  landmarks:
+  - landmarkName: "\u8D64\u57CE\u5C71"
+    latitude: 36.5608
+    longitude: 139.1931
+    elevationMeters: 1828
+  - landmarkName: "\u7B51\u6CE2\u5C71"
+    latitude: 36.2253
+    longitude: 140.1067
+    elevationMeters: 877
+  - landmarkName: "\u30B9\u30AB\u30A4\u30C4\u30EA\u30FC"
+    latitude: 35.7101
+    longitude: 139.8107
+    elevationMeters: 634
+  - landmarkName: "\u6D45\u9593\u5C71"
+    latitude: 36.4064
+    longitude: 138.5231
+    elevationMeters: 2568
+  - landmarkName: "\u5BCC\u58EB\u5C71"
+    latitude: 35.3606
+    longitude: 138.7274
+    elevationMeters: 3776
+  - landmarkName: "\u677E\u6E7E\u5CF6"
+    latitude: 38.329743
+    longitude: 141.095812
+    elevationMeters: 0
+  - landmarkName: "\u540D\u5C4B\u7A7A\u6E2F"
+    latitude: 35.2435574
+    longitude: 136.919751
+    elevationMeters: 0
+--- !u!4 &1330672824
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330672822}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.03057}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1403588700 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7869561329903118763, guid: 95a66fed71568bc43a9dee1b68de7a58, type: 3}
@@ -9782,3 +10025,5 @@ SceneRoots:
   - {fileID: 778799537}
   - {fileID: 2092646028}
   - {fileID: 1072967181}
+  - {fileID: 1330672824}
+  - {fileID: 461248158}
