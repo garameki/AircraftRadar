@@ -6,36 +6,36 @@ using UnityEngine.InputSystem.Controls;
 
 public class RadarCameraController : MonoBehaviour
 {
+    [Header("連携コンポーネント")]
+    [Tooltip("移動時のGPS進行方向(ベアリング)を取得するために割り当て")]
+    public GpsLocationUpdater gpsUpdater;
+
     [Header("操作モード設定")]
     public bool useCompass = true;
 
     [Tooltip("スワイプ操作後、何秒で自動コンパス連動に戻るか（0なら戻らない）")]
     public float autoResumeCompassDelay = 3.0f;
 
+    [Header("GPS移動方位の優先設定（カーナビ方式）")]
+    [Tooltip("移動中は磁気センサーよりGPSの進行方向を優先する")]
+    public bool preferGpsBearingWhenMoving = true;
+
+    [Tooltip("GPS方位へ切り替える最低移動速度 (m/s) 例: 1.5m/s ≒ 時速5.4km")]
+    public float minSpeedForGpsBearing = 1.5f;
+
     [Header("回転スピード・滑らかさ設定")]
     public float dragSensitivity = 0.25f;
     public float smoothSpeed = 8.0f;
 
     [Header("カメラ距離（ピンチズーム）設定")]
-    [Tooltip("CameraPivotの子にあるMain Camera（未指定時は自動取得）")]
     public Transform targetCamera;
-
-    [Tooltip("最小距離（km）＝一番近づいた状態")]
     public float minZoomDistance = 30f;
-
-    [Tooltip("最大距離（km）＝一番引いた状態")]
     public float maxZoomDistance = 260f;
-
-    [Tooltip("スマホのピンチ感度")]
     public float pinchSensitivity = 0.2f;
-
-    [Tooltip("PCテスト用：マウスホイールのズーム感度")]
     public float scrollSensitivity = 15f;
-
-    [Tooltip("ズーム変化の滑らかさ")]
     public float zoomSmoothSpeed = 10f;
 
-    [Header("センサーノイズ除去（テーブル置き時のブルブル防止）")]
+    [Header("センサーフュージョン・ノイズ除去設定")]
     [Range(0.02f, 1.0f)]
     public float sensorAveragingFactor = 0.15f;
 
@@ -46,6 +46,10 @@ public class RadarCameraController : MonoBehaviour
     public float headingOffset = 0f;
     public bool showDebugInfo = false;
 
+    [Tooltip("キャリブレーションが必要なときだけ画面左上に黄色い警告を出す")]
+    public bool showCalibrationAlert = true;
+    private float _abnormalMagTimer = 0f; // 誤検知によるチラつき防止タイマー
+
     private float _targetYaw = 0f;
     private float _currentYaw = 0f;
     private bool _isDragging = false;
@@ -54,7 +58,6 @@ public class RadarCameraController : MonoBehaviour
     private Vector2 _lastPointerPos;
     private float _prevPinchDistance = 0f;
 
-    // ズーム距離管理用
     private Vector3 _cameraLocalDir;
     private float _targetZoomDistance;
     private float _currentZoomDistance;
@@ -62,14 +65,15 @@ public class RadarCameraController : MonoBehaviour
     private float _manualOverrideTimer = 0f;
     private float _smoothedHeading = 0f;
     private bool _hasFirstHeading = false;
-    private string _sensorSource = "None";
+    private string _activeHeadingMode = "Init";
+    private bool _needsCalibrationWarning = false;
+    private float _magneticStrengthUt = 0f;
 
     void Start()
     {
         _currentYaw = transform.eulerAngles.y;
         _targetYaw = _currentYaw;
 
-        // 子オブジェクトのカメラを自動取得し、現在の斜め方向と初期距離を記憶
         if (targetCamera == null && transform.childCount > 0)
         {
             targetCamera = transform.GetChild(0);
@@ -87,15 +91,17 @@ public class RadarCameraController : MonoBehaviour
             _targetZoomDistance = Mathf.Clamp(_currentZoomDistance, minZoomDistance, maxZoomDistance);
         }
 
-        EnableAllCompassSensors();
+        EnableAllFusionSensors();
     }
 
-    private void EnableAllCompassSensors()
+    private void EnableAllFusionSensors()
     {
 #if ENABLE_INPUT_SYSTEM
-        if (MagneticFieldSensor.current != null) InputSystem.EnableDevice(MagneticFieldSensor.current);
-        if (GravitySensor.current != null) InputSystem.EnableDevice(GravitySensor.current);
+        // センサーフュージョン（回転ベクトル＋ジャイロ＋重力＋地磁気）をすべて有効化
         if (AttitudeSensor.current != null) InputSystem.EnableDevice(AttitudeSensor.current);
+        if (UnityEngine.InputSystem.Gyroscope.current != null) InputSystem.EnableDevice(UnityEngine.InputSystem.Gyroscope.current);
+        if (GravitySensor.current != null) InputSystem.EnableDevice(GravitySensor.current);
+        if (MagneticFieldSensor.current != null) InputSystem.EnableDevice(MagneticFieldSensor.current);
 #endif
         Input.compass.enabled = true;
     }
@@ -104,27 +110,50 @@ public class RadarCameraController : MonoBehaviour
     {
         HandleZoomInput();
         HandleManualInput();
+        CheckMagneticEnvironment();
 
         if (!_isDragging && !_isPinching && _manualOverrideTimer > 0f)
         {
             _manualOverrideTimer -= Time.deltaTime;
         }
 
-        if (TryGetDeviceHeading(out float rawHeading))
+        // 1. 移動中かどうかを判定し、一定速度以上ならGPSベアリングを優先
+        bool usingGps = false;
+        float selectedRawHeading = 0f;
+
+        if (preferGpsBearingWhenMoving && gpsUpdater != null &&
+            gpsUpdater.hasValidGpsBearing && gpsUpdater.currentSpeedMps >= minSpeedForGpsBearing)
         {
+            selectedRawHeading = gpsUpdater.currentGpsBearing;
+            usingGps = true;
+            _activeHeadingMode = $"GPS Bearing ({gpsUpdater.currentSpeedMps * 3.6f:F1}km/h)";
+        }
+        else if (TryGetFusionSensorHeading(out float fusionHeading))
+        {
+            selectedRawHeading = fusionHeading;
+            _activeHeadingMode = "Sensor Fusion (Attitude)";
+        }
+
+        if (usingGps || _activeHeadingMode.StartsWith("Sensor"))
+        {
+            // GPS移動時は追従性を高め、静止時のセンサーフュージョン時はアベレージングを効かせる
+            float alpha = usingGps ? Mathf.Max(sensorAveragingFactor, 0.35f) : sensorAveragingFactor;
+
             if (!_hasFirstHeading)
             {
-                _smoothedHeading = rawHeading;
+                _smoothedHeading = selectedRawHeading;
                 _hasFirstHeading = true;
             }
             else
             {
-                _smoothedHeading = Mathf.LerpAngle(_smoothedHeading, rawHeading, sensorAveragingFactor);
+                _smoothedHeading = Mathf.LerpAngle(_smoothedHeading, selectedRawHeading, alpha);
             }
 
             if (!_isDragging && !_isPinching && _manualOverrideTimer <= 0f && useCompass)
             {
-                float candidateYaw = (_smoothedHeading + headingOffset) % 360f;
+                // GPS進行方向を使う場合は端末の持ち方オフセットを加えない（進行方向＝常に奥）
+                float offset = usingGps ? 0f : headingOffset;
+                float candidateYaw = (_smoothedHeading + offset) % 360f;
                 if (candidateYaw < 0f) candidateYaw += 360f;
 
                 float diff = Mathf.Abs(Mathf.DeltaAngle(_targetYaw, candidateYaw));
@@ -135,11 +164,9 @@ public class RadarCameraController : MonoBehaviour
             }
         }
 
-        // 1. 回転（Yaw）の適用
         _currentYaw = Mathf.LerpAngle(_currentYaw, _targetYaw, Time.deltaTime * smoothSpeed);
         transform.rotation = Quaternion.Euler(0f, _currentYaw, 0f);
 
-        // 2. カメラ距離（ズーム）の滑らかな適用
         if (targetCamera != null)
         {
             _currentZoomDistance = Mathf.Lerp(_currentZoomDistance, _targetZoomDistance, Time.deltaTime * zoomSmoothSpeed);
@@ -148,14 +175,70 @@ public class RadarCameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// 2本指のピンチイン・ピンチアウト（およびPCマウスホイール）でカメラ距離を調整
+    /// 磁場強度(μT)を監視し、強い磁気干渉やキャリブレーション不足を検知する
+    /// 地球の自然な地磁気はおよそ 25〜65 μT
     /// </summary>
+       /// <summary>
+    /// 磁場強度(μT)を監視し、強い磁気干渉やキャリブレーション不足が1.5秒以上続いたら警告フラグを立てる
+    /// </summary>
+    private void CheckMagneticEnvironment()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (MagneticFieldSensor.current != null && MagneticFieldSensor.current.enabled)
+        {
+            Vector3 mag = MagneticFieldSensor.current.magneticField.ReadValue();
+            _magneticStrengthUt = mag.magnitude;
+            if (_magneticStrengthUt > 1f)
+            {
+                bool isAbnormal = (_magneticStrengthUt < 20f || _magneticStrengthUt > 80f);
+                if (isAbnormal)
+                {
+                    _abnormalMagTimer += Time.deltaTime;
+                    if (_abnormalMagTimer >= 1.5f)
+                    {
+                        _needsCalibrationWarning = true;
+                    }
+                }
+                else
+                {
+                    _abnormalMagTimer = 0f;
+                    _needsCalibrationWarning = false;
+                }
+            }
+        }
+#endif
+    }
+
+
+    private bool TryGetFusionSensorHeading(out float headingDeg)
+    {
+        headingDeg = 0f;
+
+#if ENABLE_INPUT_SYSTEM
+        if (AttitudeSensor.current != null && AttitudeSensor.current.enabled)
+        {
+            Quaternion att = AttitudeSensor.current.attitude.ReadValue();
+            if (att.x != 0f || att.y != 0f || att.z != 0f || att.w != 0f)
+            {
+                Quaternion unityRot = new Quaternion(att.x, att.z, att.y, -att.w);
+                Vector3 deviceForward = unityRot * new Vector3(0f, 0.3f, 1f).normalized;
+
+                float angle = Mathf.Atan2(deviceForward.x, deviceForward.z) * Mathf.Rad2Deg;
+                if (angle < 0f) angle += 360f;
+
+                headingDeg = angle;
+                return true;
+            }
+        }
+#endif
+        return false;
+    }
+
     private void HandleZoomInput()
     {
         if (targetCamera == null) return;
 
 #if ENABLE_INPUT_SYSTEM
-        // 1. スマホの2本指タッチ（ピンチ操作）
         if (Touchscreen.current != null)
         {
             var touches = Touchscreen.current.touches;
@@ -181,7 +264,7 @@ public class RadarCameraController : MonoBehaviour
                 if (!_isPinching)
                 {
                     _isPinching = true;
-                    _isDragging = false; // ピンチ中は1本指スワイプ回転を抑制
+                    _isDragging = false;
                     _prevPinchDistance = currentPinchDist;
                 }
                 else
@@ -189,7 +272,6 @@ public class RadarCameraController : MonoBehaviour
                     float delta = currentPinchDist - _prevPinchDistance;
                     _prevPinchDistance = currentPinchDist;
 
-                    // 指を広げる(delta > 0)と近づき、狭める(delta < 0)と遠ざかる
                     _targetZoomDistance = Mathf.Clamp(
                         _targetZoomDistance - delta * pinchSensitivity,
                         minZoomDistance,
@@ -204,13 +286,11 @@ public class RadarCameraController : MonoBehaviour
             }
         }
 
-        // 2. PCエディタ用：マウスホイールでのズーム
         if (Mouse.current != null)
         {
             float scrollY = Mouse.current.scroll.ReadValue().y;
             if (Mathf.Abs(scrollY) > 0.01f)
             {
-                // Input Systemのscroll値は1ノッチあたり±120前後になるため正規化
                 float normalizedScroll = Mathf.Clamp(scrollY / 120f, -2f, 2f);
                 _targetZoomDistance = Mathf.Clamp(
                     _targetZoomDistance - normalizedScroll * scrollSensitivity,
@@ -222,34 +302,8 @@ public class RadarCameraController : MonoBehaviour
 #endif
     }
 
-    private bool TryGetDeviceHeading(out float headingDeg)
-    {
-        headingDeg = 0f;
-
-#if ENABLE_INPUT_SYSTEM
-        if (AttitudeSensor.current != null && AttitudeSensor.current.enabled)
-        {
-            Quaternion att = AttitudeSensor.current.attitude.ReadValue();
-            if (att.x != 0f || att.y != 0f || att.z != 0f || att.w != 0f)
-            {
-                Quaternion unityRot = new Quaternion(att.x, att.z, att.y, -att.w);
-                Vector3 deviceForward = unityRot * new Vector3(0f, 0.3f, 1f).normalized;
-
-                float angle = Mathf.Atan2(deviceForward.x, deviceForward.z) * Mathf.Rad2Deg;
-                if (angle < 0f) angle += 360f;
-
-                headingDeg = angle;
-                _sensorSource = "Attitude(OS Fusion)";
-                return true;
-            }
-        }
-#endif
-        return false;
-    }
-
     private void HandleManualInput()
     {
-        // 2本指ピンチ中は1本指スワイプ回転を行わない
         if (_isPinching) return;
 
 #if ENABLE_INPUT_SYSTEM
@@ -266,7 +320,6 @@ public class RadarCameraController : MonoBehaviour
                 Vector2 currentPos = Pointer.current.position.ReadValue();
                 float deltaX = currentPos.x - _lastPointerPos.x;
                 _lastPointerPos = currentPos;
-
                 if (Mathf.Abs(currentPos.x - _pressStartPos.x) > 15f)
                 {
                     _targetYaw += deltaX * dragSensitivity;
@@ -283,16 +336,32 @@ public class RadarCameraController : MonoBehaviour
         }
 #endif
     }
-
-    void OnGUI()
+       void OnGUI()
     {
+        // 1. 通常時：キャリブレーションが必要なときだけ画面左上に黄色で要請を出す
+        if (showCalibrationAlert && _needsCalibrationWarning)
+        {
+            GUIStyle alertStyle = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = 30,
+                fontStyle = FontStyle.Bold
+            };
+            alertStyle.normal.textColor = Color.yellow;
+
+            string alertMsg = $"⚠ コンパスの精度低下 ({_magneticStrengthUt:F0}μT)\n端末を「8の字」に回して補正してください";
+            GUI.Label(new Rect(30, 30, 1200, 120), alertMsg, alertStyle);
+            return;
+        }
+
+        // 2. デバッグモード（Show Debug Info がオンのときだけ詳細表示）
         if (!showDebugInfo) return;
 
-        GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 32 };
+        GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 28 };
         style.normal.textColor = Color.green;
 
-        string status = $"Source: {_sensorSource} / Smoothed: {_smoothedHeading:F1}°\n" +
-                        $"Yaw: {_currentYaw:F1}° / ZoomDist: {_currentZoomDistance:F1}km";
-        GUI.Label(new Rect(30, 30, 900, 150), status, style);
+        string status = $"Mode: {_activeHeadingMode} [磁場正常:{_magneticStrengthUt:F0}uT]\n" +
+                        $"Heading: {_smoothedHeading:F1}° / Yaw: {_currentYaw:F1}°";
+        GUI.Label(new Rect(30, 30, 1200, 140), status, style);
     }
+
 }
