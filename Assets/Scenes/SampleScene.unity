@@ -3293,7 +3293,7 @@ MonoBehaviour:
   elevationMultiplier: 1.5
   groundYOffset: 0.05
   japaneseFont: {fileID: 11400000, guid: f03038267be195049b8b41dea227a724, type: 2}
-  labelFontSize: 24
+  labelFontSize: 40
   labelColor: {r: 0.5, g: 0.95, b: 1, a: 1}
   landmarks:
   - landmarkName: "\u8D64\u57CE\u5C71"
@@ -3323,6 +3323,26 @@ MonoBehaviour:
   - landmarkName: "\u540D\u5C4B\u7A7A\u6E2F"
     latitude: 35.2435574
     longitude: 136.919751
+    elevationMeters: 0
+  - landmarkName: "\u4F50\u5CF6\u6E21"
+    latitude: 38.05284
+    longitude: 138.35131
+    elevationMeters: 0
+  - landmarkName: "\u516B\u30F6\u5CB3"
+    latitude: 35.974105
+    longitude: 138.372669
+    elevationMeters: 2899
+  - landmarkName: "\u5BCC\u5C71\u6E7E"
+    latitude: 36.889175
+    longitude: 137.194168
+    elevationMeters: 0
+  - landmarkName: "\u91CE\u5CF6\u5D0E"
+    latitude: 34.900036
+    longitude: 139.88782
+    elevationMeters: 0
+  - landmarkName: "\u72AC\u5420\u57FC"
+    latitude: 35.71965827
+    longitude: 140.870323
     elevationMeters: 0
 --- !u!4 &1330672824
 Transform:
